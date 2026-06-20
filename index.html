@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolyGlot - Language Translation Tool</title>
+    <meta name="description" content="Translate text instantly across dozens of languages with auto-detection, copy to clipboard, text-to-speech, and a premium dark-themed interface.">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome v6 CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Ambient floating gradient blobs for visual depth -->
+    <div class="bg-decor blob-1"></div>
+    <div class="bg-decor blob-2"></div>
+    <div class="bg-decor blob-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-language logo-icon"></i>
+                <h1>Poly<span>Glot</span></h1>
+            </div>
+            <p class="subtitle">AI-powered instant translation with premium responsiveness</p>
+        </header>
+
+        <!-- Main Translator Card -->
+        <main class="translator-card">
+            
+            <!-- Controls Section (Dropdowns & Swap) -->
+            <div class="translator-controls">
+                <div class="control-group">
+                    <label for="source-lang">
+                        <i class="fa-solid fa-earth-americas"></i> Source Language
+                    </label>
+                    <select id="source-lang" class="lang-select">
+                        <option value="auto">Auto Detect</option>
+                        {% for lang in languages %}
+                            <option value="{{ lang.code }}">{{ lang.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="swap-btn-container">
+                    <button id="swap-btn" class="swap-btn" title="Swap Languages and Content" aria-label="Swap source and target languages">
+                        <i class="fa-solid fa-right-left"></i>
+                    </button>
+                </div>
+
+                <div class="control-group">
+                    <label for="target-lang">
+                        <i class="fa-solid fa-globe"></i> Target Language
+                    </label>
+                    <select id="target-lang" class="lang-select">
+                        {% for lang in languages %}
+                            <!-- Default target language selected as English (en) -->
+                            <option value="{{ lang.code }}" {% if lang.code == 'en' %}selected{% endif %}>{{ lang.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Error Banner Box -->
+            <div id="error-box" class="error-box hidden" role="alert"></div>
+
+            <!-- Workspace Section (Input & Output) -->
+            <div class="translator-workspace">
+                <!-- Input Panel -->
+                <div class="text-box-container input-container">
+                    <textarea id="source-text" placeholder="Type or paste your text here..." maxlength="5000" aria-label="Source Text Input" required></textarea>
+                    <div class="box-footer">
+                        <span id="char-count" class="char-counter">0 / 5000</span>
+                        <div class="input-actions-left">
+                            <span class="shortcut-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to translate</span>
+                        </div>
+                        <button id="clear-btn" class="action-btn text-action-btn" title="Clear all text fields" aria-label="Clear Text">
+                            <i class="fa-solid fa-trash-can"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="text-box-container output-container">
+                    <!-- Div where translated text appears -->
+                    <div id="output-text" class="output-display" aria-label="Translated Text Output">
+                        <span class="placeholder-text">Translation will appear here...</span>
+                    </div>
+                    <div class="box-footer">
+                        <div class="output-actions">
+                            <button id="tts-btn" class="action-btn text-action-btn" title="Listen to translation" aria-label="Listen translation" disabled>
+                                <i class="fa-solid fa-volume-high"></i> Listen
+                            </button>
+                            <button id="copy-btn" class="action-btn text-action-btn" title="Copy translation to clipboard" aria-label="Copy to Clipboard" disabled>
+                                <i class="fa-solid fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Action Bar -->
+            <div class="action-bar">
+                <button id="translate-btn" class="primary-btn" aria-label="Translate Button">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Translate Text
+                </button>
+            </div>
+
+        </main>
+        
+        <!-- Toast Notification Alert -->
+        <div id="toast" class="toast hidden" role="status" aria-live="polite">
+            <i class="fa-solid fa-circle-check toast-icon"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
